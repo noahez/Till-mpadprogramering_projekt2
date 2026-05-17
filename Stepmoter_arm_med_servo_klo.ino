@@ -69,14 +69,12 @@ void loop() {
     digitalWrite(stepPin, LOW);             // ställer om stepmotorn så att den kan ta ett till steg
     delayMicroseconds(millisBtwnSteps);     // pausar i macro sekunder
     posistionstorey = posistionstorey + 1;  // räknar hur många steg den har tagit från där den började i y led
-    // kollar om pos1val och pos2val ifall dem har gått utanför intervallet för dena operation
+    // kollar pos1val ifall den har gått utanför intervallet för dena operation
     pot1Val = analogRead(pot1pin);
-    // pot2Val = analogRead(pot2pin);
-    // printar pos1val och pos2val till serialmonitorn
+    // printar pos1val till serialmonitorn
     Serial.println(analogRead(pot1pin));
-    //  Serial.println(analogRead(pot2pin));
   }
-  // ifall potesniometer 1 är över 681 så rör den armen nedot i y led
+  // ifall potesniometer 1 är över 681 så rör den armen nerot i y led
 
   while (pot1Val > 681) {
     digitalWrite(dirPin, HIGH);             /// gör så att stepmotorn kopplad till y på cnc shielden går medsols
@@ -85,12 +83,8 @@ void loop() {
     digitalWrite(stepPin, LOW);             // ställer om stepmotorn så att den kan ta ett till steg
     delayMicroseconds(millisBtwnSteps);     // pausar i macro sekunder
     posistionstorey = posistionstorey - 1;  // räknar hur många steg den har tagit från där den började i x led
-                                            // kollar om pos1val och pos2val ifall dem har gått utanför intervallet för dena operation
-    pot1Val = analogRead(pot1pin);
-    // pot2Val = analogRead(pot2pin);
-    // printar pos1val och pos2val till serialmonitorn
-    Serial.println(analogRead(pot1pin));
-    //  Serial.println(analogRead(pot2pin));
+    pot1Val = analogRead(pot1pin);          // kollar pos1val ifall den har gått utanför intervallet för dena operation
+    Serial.println(analogRead(pot1pin));    // printar pos1val till serialmonitorn
   }
   // ifall potesniometer 2 är under 341 så rör den armen åt vänster
   while (pot2Val < 341) {
@@ -100,11 +94,8 @@ void loop() {
     digitalWrite(stepXPin, LOW);            // ställer om stepmotorn så att den kan ta ett till steg
     delayMicroseconds(millisBtwnSteps);     // pausar i macro sekunder
     posistionstorex = posistionstorex + 1;  // räknar hur många steg den har tagit från där den började i x led
-                                            // kollar pos2val ifall dem har gått utanför intervallet för dena operation
-    // pot1Val = analogRead(pot1pin);
-    pot2Val = analogRead(pot2pin);
-    // printar  pos2val till serialmonitorn
-    Serial.println(analogRead(pot2pin));
+    pot2Val = analogRead(pot2pin);          // kollar pos2val ifall den har gått utanför intervallet för dena operation
+    Serial.println(analogRead(pot2pin));    // printar pos2val till serialmonitorn
   }
 
   // ifall potesniometer 2 är över 681 så rör den armen åt höger
@@ -115,12 +106,8 @@ void loop() {
     digitalWrite(stepXPin, LOW);            // ställer om stepmotorn så att den kan ta ett till steg
     delayMicroseconds(millisBtwnSteps);     // pausar i macro sekunder
     posistionstorex = posistionstorex - 1;  // räknar hur många steg den har tagit från där den började
-                                            // kollar om pos1val och pos2val ifall dem har gått utanför intervallet för dena operation
-    // pot1Val = analogRead(pot1pin);
-    pot2Val = analogRead(pot2pin);
-    // printar pos1val och pos2val till serialmonitorn
-    // Serial.println(analogRead(pot1pin));
-    Serial.println(analogRead(pot2pin));
+    pot2Val = analogRead(pot2pin);          // kollar pos2val ifall den har gått utanför intervallet för dena operation
+    Serial.println(analogRead(pot2pin));    // printar pos2val till serialmonitorn
   }
   // ifall knappen är ned trykt och gripklon är stänged och knappen har varit ike nedtrykt så går den tillbaka antingen till positionene porjektet startade i eller positionen som sattes via knappen till satt pin 9 och sedan öpnnar den gripklon
   if (openclose == false and digitalRead(10) == LOW and closeagin == true) {
@@ -142,9 +129,9 @@ void loop() {
         delayMicroseconds(pulseWidthMicros);  // pausar i macro sekunder
         digitalWrite(stepXPin, LOW);          // ställer om stepmotorn så att den kan ta ett till steg
         delayMicroseconds(millisBtwnSteps);   // pausar i macro sekunder
-                                              // ifall projektet har gått längre motsols i gämförelse med medsols så går den antalet steg från orginal medsols i y led
       }
     }
+    // ifall projektet har gått längre motsols i gämförelse med medsols så går den antalet steg från orginal medsols i y led
     if (posistionstorey < 0) {
       for (int i = 0; i < posistionstorey * -1; i++) {
         digitalWrite(dirPin, LOW);            // gör så att stepmotorn kopplad till x på cnc shielden går medsols
